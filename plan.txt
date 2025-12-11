@@ -1,0 +1,30 @@
+# Adding and Validating Users in DB via Bruno – Practice Assignment #1
+
+## 1. User Schema Plan
+User Schema Fields:
+- name: String (required)
+- email: String (required, unique, valid email)
+- password: String (required, minlength: 6)
+
+## 2. Password Hashing Plan (bcrypt)
+Pseudocode:
+1. Receive input from user
+2. Validate data
+3. Hash password with bcrypt.hash(password, 10)
+4. Save user with hashed password
+5. Return success message
+
+## 3. API Endpoint Flow
+POST /register
+- Validate fields
+- Hash password
+- Save to DB
+- Respond with 201 if success, 400 for invalid data
+
+## 4. Bruno Test Cases
+✅ Valid Data → Expect 201
+❌ Missing Email → Expect 400
+❌ Short Password → Expect 400
+
+## 5. Repository & Video Submission
+GitHub: https://github.com/<your-username>/user_registration
